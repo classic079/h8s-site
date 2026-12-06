@@ -9,10 +9,12 @@ header('Access-Control-Allow-Origin: *');
 header('Content-Type: application/json');
 header('Cache-Control: public, max-age=60'); // Cache for 1 minute
 
-// API Keys (stored server-side, not exposed to client)
-define('TWELVE_API_KEY', '830bdfca25d44bfe9992c9872d0693f5');
-define('OIL_API_KEY', '30f7359b27f8a5ddc220f30004684bfac80a7e734ba3b8c5050c47f9f8649576');
-define('WEATHER_API_KEY', '1591da776534a0f5e80ba9c577531a54');
+require_once __DIR__ . '/includes/bootstrap.php';
+
+// API keys stay on the server. Set them in the environment or includes/secrets.php.
+define('TWELVE_API_KEY', h8s_secret('TWELVE_API_KEY'));
+define('OIL_API_KEY', h8s_secret('OIL_API_KEY'));
+define('WEATHER_API_KEY', h8s_secret('WEATHER_API_KEY'));
 
 // Get the requested endpoint
 $endpoint = $_GET['endpoint'] ?? '';

@@ -168,9 +168,10 @@
         <div class="update-time" id="update-time">Last updated: --</div>
     </div>
 
+    <script src="config.local.js"></script>
     <script>
-        const HA_URL = 'http://192.168.86.58:8123';
-        const HA_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI5NmNmOGIxMTM5ZWI0ZTlmYmQ0MGZhYjRjZDgwNGY1YSIsImlhdCI6MTc2MzQ5Njg4OSwiZXhwIjoyMDc4ODU2ODg5fQ.uAPxDAuNGOSooPLcSnqzSFYGHEtjmkfzDVjGvzhiwnc';
+        const HA_URL = (window.H8S_CONFIG && window.H8S_CONFIG.HA_URL) || '';
+        const HA_TOKEN = (window.H8S_CONFIG && window.H8S_CONFIG.HA_TOKEN) || '';
 
         const STOCKS = [
             { entity: 'sensor.yahoofinance_dji', name: 'Dow Jones', symbol: 'DJIA', changeEntity: 'sensor.djia_change_display' },
@@ -189,6 +190,7 @@
         ];
 
         async function fetchEntityState(entityId) {
+            if (!HA_URL || !HA_TOKEN) return null;
             try {
                 const response = await fetch(`${HA_URL}/api/states/${entityId}`, {
                     headers: {

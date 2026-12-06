@@ -1,0 +1,5 @@
+{
+  "apiUrl": "https://speedcam.example.com",
+  "updated": "",
+  "note": "Copy to speedcam-config.json (gitignored). Put the current camera API base URL here. Do not commit tunnel URLs."
+}

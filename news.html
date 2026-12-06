@@ -418,7 +418,7 @@
                 const cacheBuster = Date.now();
                 const responses = await Promise.all(
                     feeds.map(feed =>
-                        fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}&api_key=djafhnqfyameznub1yblwu3srnnlkd9k1dfawzvw&count=10&_=${cacheBuster}`)
+                        fetch(`/api-rss.php?rss_url=${encodeURIComponent(feed.url)}&count=10&_=${cacheBuster}`)
                             .then(r => r.json())
                             .then(data => ({ ...feed, items: data.items || [] }))
                             .catch(err => {
