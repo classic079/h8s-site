@@ -7,11 +7,13 @@
 header('Access-Control-Allow-Origin: *');
 header('Content-Type: application/json');
 
-// Database configuration
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'u582515363_btc_stalker'); // Database name from Hostinger
-define('DB_USER', 'u582515363_btc_user'); // MySQL username (full with prefix)
-define('DB_PASS', 'O2fUIE;5y5$'); // MySQL password
+require_once __DIR__ . '/includes/bootstrap.php';
+
+// Database configuration. Values come from the environment or includes/secrets.php.
+define('DB_HOST', h8s_secret('DB_HOST', 'localhost'));
+define('DB_NAME', h8s_secret('DB_NAME'));
+define('DB_USER', h8s_secret('DB_USER'));
+define('DB_PASS', h8s_secret('DB_PASS'));
 
 /**
  * Get database connection

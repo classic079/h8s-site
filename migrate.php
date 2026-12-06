@@ -5,6 +5,7 @@
  */
 
 header('Content-Type: text/html; charset=utf-8');
+require_once __DIR__ . '/includes/bootstrap.php';
 ?>
 <!DOCTYPE html>
 <html>
@@ -73,7 +74,12 @@ header('Content-Type: text/html; charset=utf-8');
       // Fetch data from Firebase
       echo '<p>📖 Reading from Firebase...</p>';
 
-      $firebaseUrl = 'https://btc-stalker-default-rtdb.firebaseio.com/topTrades.json';
+      $firebaseUrl = h8s_secret('FIREBASE_DB_URL');
+      if ($firebaseUrl === '') {
+          echo '<p class="error">❌ Set FIREBASE_DB_URL in includes/secrets.php or the environment</p>';
+          echo '</div>';
+          exit;
+      }
       $firebaseData = @file_get_contents($firebaseUrl);
 
       if ($firebaseData === false) {
